@@ -7,7 +7,7 @@ import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/useAccount";
 
 type Row = {
-  id: string; title: string; description: string; price: number; price_type: string; quantity: number; unit: string | null;
+  id: string; title: string; description: string; price: number; price_type: string; quantity: number; unit: string | null; locality: string | null;
   species: string | null; breed: string | null; sex: string | null; age_months: number | null; weight_kg: number | null;
   health_declared: string | null; vaccinations_declared: string | null; documents_available: string | null;
   category: { slug: string } | null;
@@ -42,7 +42,7 @@ export default function ModifierPage() {
     const animal = !!row.category && ANIMALS.includes(row.category.slug);
     const patch: Record<string, unknown> = {
       title: s("title"), description: s("description"), price: Math.round(price), price_type: s("price_type"),
-      quantity: Math.round(n("quantity") ?? 1), unit: s("unit") || null,
+      quantity: Math.round(n("quantity") ?? 1), unit: s("unit") || null, locality: s("locality") || null,
     };
     if (animal) {
       Object.assign(patch, {
@@ -82,6 +82,7 @@ export default function ModifierPage() {
             <L t="Quantité"><input name="quantity" type="number" min={0} defaultValue={row.quantity} className="input mt-1" /></L>
             <L t="Unité"><input name="unit" defaultValue={row.unit ?? ""} className="input mt-1" /></L>
           </div>
+          <L t="Quartier ou localité"><input name="locality" defaultValue={row.locality ?? ""} maxLength={100} className="input mt-1" /></L>
           {animal && (
             <fieldset className="space-y-4 rounded-xl border border-gray-200 p-4">
               <legend className="px-1 text-sm font-semibold">Caractéristiques de l’animal</legend>

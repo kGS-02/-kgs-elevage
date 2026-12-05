@@ -51,7 +51,7 @@ export default async function ListingPage({ params }: { params: { slug: string }
   const age = l.age_months == null ? null : l.age_months >= 24 ? `${Math.floor(l.age_months / 12)} ans` : `${l.age_months} mois`;
   const facts: [string, string | null][] = [
     ["Quantité disponible", `${l.quantity}${l.unit ? " " + l.unit : ""}`],
-    ["Localisation", [l.commune?.name, l.department?.name, l.region?.name].filter(Boolean).join(", ")],
+    ["Localisation", [l.locality, l.commune?.name, l.department?.name, l.region?.name].filter(Boolean).join(", ")],
     ["Catégorie", [l.category?.name, l.subcategory?.name].filter(Boolean).join(" › ")],
     ["Publiée le", l.published_at ? formatDate(l.published_at) : null],
   ];

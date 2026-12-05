@@ -31,7 +31,7 @@ export default async function AnnoncesPage({ searchParams }: { searchParams: SP 
     .in("status", ["active", "reserved"]);
 
   const q = g("q").replace(/[%,()*\\]/g, " ").trim();
-  if (q) query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%`);
+  if (q) query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%,locality.ilike.%${q}%`);
   if (g("categorie")) query = query.eq("category.slug", g("categorie"));
   if (g("sous_categorie")) query = query.eq("subcategory.slug", g("sous_categorie"));
   if (g("region")) query = query.eq("region.slug", g("region"));

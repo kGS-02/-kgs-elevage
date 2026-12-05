@@ -77,6 +77,7 @@ export default function NouvelleAnnoncePage() {
       region_id: Number(geo.region),
       department_id: geo.dept ? Number(geo.dept) : null,
       commune_id: geo.commune ? Number(geo.commune) : null,
+      locality: s("locality") || null,
       species: isAnimal ? s("species") || null : null,
       breed: isAnimal ? s("breed") || null : null,
       sex: isAnimal ? s("sex") || null : null,
@@ -159,6 +160,7 @@ export default function NouvelleAnnoncePage() {
             <L t="Unité"><input name="unit" placeholder="têtes, kg, sacs…" className="input mt-1" /></L>
           </div>
           <GeoFields value={geo} onChange={setGeo} />
+          <L t="Quartier ou localité (facultatif)"><input name="locality" maxLength={100} placeholder="Ex. : Thiaroye, Keur Mbaye Fall…" className="input mt-1" /></L>
           <L t="Description"><textarea name="description" rows={5} required minLength={10} maxLength={5000} className="input mt-1" /></L>
 
           {isAnimal && (

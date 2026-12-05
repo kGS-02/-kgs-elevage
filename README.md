@@ -31,3 +31,6 @@ Marketplace de l’élevage pour le Sénégal. Next.js (App Router), TypeScript,
 
 ## Reste à faire
 Paiements Wave et Orange Money (API officielles), « Autour de moi », demandes de renseignements, recherches récentes, logo et photos de boutique, modification des photos d’une annonce, relecture juridique des pages légales.
+
+## Supabase : droits d'accès à l'API (depuis le 30 octobre 2026)
+Supabase n'expose plus automatiquement les nouvelles tables. Après `001`, exécuter aussi `supabase/migrations/002_droits_api_et_quartier.sql` (droits table par table + champ « Quartier ou localité »).

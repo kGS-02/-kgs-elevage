@@ -6,6 +6,7 @@ export type Listing = {
   price_type: "unit" | "kg" | "lot";
   quantity: number;
   unit: string | null;
+  locality?: string | null;
   status: string;
   store_id: string;
   published_at: string | null;
@@ -24,7 +25,7 @@ export type Listing = {
 
 // Colonnes des cartes (liste). Aucune donnée privée : seuls les contacts publics de la boutique.
 export const LISTING_SELECT =
-  "id,slug,title,price,price_type,unit,quantity,status,store_id,published_at,is_featured,featured_until," +
+  "id,slug,title,price,price_type,unit,quantity,locality,status,store_id,published_at,is_featured,featured_until," +
   "region:regions!inner(name,slug),department:departments(name),commune:communes(name)," +
   "category:categories!inner(name,slug),store:seller_stores!inner(name,slug,plan,whatsapp,phone)," +
   "listing_images(storage_path,position)";

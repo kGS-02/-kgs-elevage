@@ -5,7 +5,7 @@ import { formatDate, formatPrice, imageUrl, isPremium, priceSuffix } from "@/lib
 
 export default function ListingCard({ l }: { l: Listing }) {
   const img = [...(l.listing_images ?? [])].sort((a, b) => a.position - b.position)[0];
-  const place = [l.commune?.name, l.region?.name].filter(Boolean).join(", ");
+  const place = [l.locality, l.commune?.name, l.region?.name].filter(Boolean).join(", ");
   const href = `/annonces/${l.slug}`;
   return (
     <article className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm">
