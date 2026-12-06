@@ -7,6 +7,7 @@ import ListingCard from "@/components/ListingCard";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/useAccount";
 import { LISTING_SELECT, type Listing } from "@/lib/listings";
+import ChangePassword from "@/components/ChangePassword";
 
 export default function ComptePage() {
   const { loading, profile } = useAccount();
@@ -60,6 +61,8 @@ export default function ComptePage() {
           {msg && <p role="status" className="text-sm text-amber-900">{msg}</p>}
           <button type="submit" className="btn-gold">Enregistrer</button>
         </form>
+
+        <ChangePassword />
 
         <h2 className="mt-8 font-display text-lg font-bold">Mes favoris</h2>
         {favs === null ? <p className="mt-3 text-sm text-gray-500">Chargement…</p>

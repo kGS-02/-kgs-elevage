@@ -34,3 +34,6 @@ Paiements Wave et Orange Money (API officielles), « Autour de moi », demandes 
 
 ## Supabase : droits d'accès à l'API (depuis le 30 octobre 2026)
 Supabase n'expose plus automatiquement les nouvelles tables. Après `001`, exécuter aussi `supabase/migrations/002_droits_api_et_quartier.sql` (droits table par table + champ « Quartier ou localité »).
+
+## Mot de passe oublié
+Exécuter `supabase/migrations/003_demandes_mot_de_passe.sql`. Ajouter dans Vercel la variable serveur `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret keys). Les demandes arrivent dans `/admin` > Mots de passe : confirmer sur WhatsApp, puis « Réinitialiser » crée un mot de passe provisoire à envoyer à l'utilisateur.

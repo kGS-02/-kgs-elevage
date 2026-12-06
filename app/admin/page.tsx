@@ -7,10 +7,11 @@ import UsersTab from "@/components/admin/UsersTab";
 import ReportsTab from "@/components/admin/ReportsTab";
 import CategoriesTab from "@/components/admin/CategoriesTab";
 import GeoTab from "@/components/admin/GeoTab";
+import PasswordsTab from "@/components/admin/PasswordsTab";
 import { getSupabase } from "@/lib/supabase";
 import { useAdmin } from "@/lib/useAdmin";
 
-const TABS = [["annonces", "Annonces"], ["utilisateurs", "Utilisateurs"], ["signalements", "Signalements"], ["categories", "Catégories"], ["geographie", "Géographie"]] as const;
+const TABS = [["annonces", "Annonces"], ["utilisateurs", "Utilisateurs"], ["signalements", "Signalements"], ["categories", "Catégories"], ["geographie", "Géographie"], ["motsdepasse", "Mots de passe"]] as const;
 const LABELS: [string, string][] = [
   ["users", "Utilisateurs"], ["sellers", "Vendeurs"], ["buyers", "Acheteurs"], ["stores", "Boutiques"],
   ["listings", "Annonces"], ["listings_active", "En ligne"], ["listings_sold", "Vendues"], ["listings_pending", "En attente"],
@@ -56,6 +57,7 @@ export default function AdminPage() {
           {tab === "signalements" && <ReportsTab uid={uid} onChange={loadStats} />}
           {tab === "categories" && <CategoriesTab uid={uid} />}
           {tab === "geographie" && <GeoTab uid={uid} />}
+          {tab === "motsdepasse" && <PasswordsTab />}
         </div>
       </main>
     </>
