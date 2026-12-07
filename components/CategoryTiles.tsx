@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight, Egg, PawPrint, Wheat, Wrench } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-// Catégories en tuiles photo. Une catégorie sans photo garde une tuile sombre avec icône dorée :
-// il suffit d'ajouter `photo` pour la remplacer (fichier à placer dans public/categories/).
+// Catégories en tuiles photo (fichiers dans public/banner/ et public/categories/).
+// Une catégorie sans `photo` garde une tuile sombre avec icône dorée.
 type Tile = {
   slug: string;
   name: string;
@@ -15,11 +15,11 @@ const TILES: Tile[] = [
   { slug: "volailles", name: "Volailles", photo: { src: "/banner/volailles-2.webp", alt: "Coq blanc dans un poulailler", w: 520, h: 693, pos: "50% 20%" } },
   { slug: "bovins", name: "Bovins", photo: { src: "/banner/bovins.webp", alt: "Vache et son veau", w: 960, h: 589, pos: "100% 50%" } },
   { slug: "ovins", name: "Ovins", photo: { src: "/banner/moutons.webp", alt: "Mouton et son éleveur", w: 560, h: 841, pos: "25% 40%" } },
-  { slug: "caprins", name: "Caprins", Icon: PawPrint },
+  { slug: "caprins", name: "Caprins", Icon: PawPrint, photo: { src: "/categories/caprins.webp", alt: "Chèvres dans une cour d’élevage", w: 1280, h: 698, pos: "62% 50%" } },
   { slug: "autres-animaux", name: "Autres animaux", photo: { src: "/banner/autres-1.webp", alt: "Autruches", w: 540, h: 720, pos: "50% 25%" } },
-  { slug: "produits-elevage", name: "Produits d’élevage", Icon: Egg },
-  { slug: "alimentation-animale", name: "Alimentation animale", Icon: Wheat },
-  { slug: "materiel-equipements", name: "Matériel et équipements", Icon: Wrench },
+  { slug: "produits-elevage", name: "Produits d’élevage", Icon: Egg, photo: { src: "/categories/produits-elevage.webp", alt: "Panier d’œufs frais", w: 1280, h: 698, pos: "18% 50%" } },
+  { slug: "alimentation-animale", name: "Alimentation animale", Icon: Wheat, photo: { src: "/categories/alimentation-animale.webp", alt: "Sacs de provende et de maïs", w: 1280, h: 698, pos: "20% 50%" } },
+  { slug: "materiel-equipements", name: "Matériel et équipements", Icon: Wrench, photo: { src: "/categories/materiel-equipements.webp", alt: "Mangeoires, abreuvoirs et couveuse", w: 1280, h: 698, pos: "12% 50%" } },
 ];
 
 export default function CategoryTiles() {
