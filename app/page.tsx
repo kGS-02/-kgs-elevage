@@ -3,6 +3,7 @@ import { Search, Bird, Beef, PawPrint, Rabbit, Egg, Wheat, Wrench, Store, Shield
 import { SiteHeader, SiteFooter } from "@/components/Shell";
 import HomeSections from "@/components/HomeSections";
 import SpeciesBanner from "@/components/SpeciesBanner";
+import CategoryTiles from "@/components/CategoryTiles";
 import { fetchHome } from "@/lib/home";
 
 const CATEGORIES = [
@@ -61,20 +62,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="categories" className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-2xl font-bold">Catégories</h2>
-          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {CATEGORIES.map(({ slug, name, Icon }) => (
-              <Link
-                key={slug} href={`/annonces?categorie=${slug}`}
-                className="flex flex-col items-start gap-3 rounded-2xl border border-black/5 bg-white p-4 shadow-sm transition hover:border-gold"
-              >
-                <span className="rounded-xl bg-ink p-2.5 text-gold"><Icon size={22} /></span>
-                <span className="text-sm font-semibold">{name}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
+        <CategoryTiles />
 
         <HomeSections {...home} />
 
