@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search, Bird, Beef, PawPrint, Rabbit, Egg, Wheat, Wrench, Store, ShieldCheck, MessageCircle } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/Shell";
 import HomeSections from "@/components/HomeSections";
+import SpeciesBanner from "@/components/SpeciesBanner";
 import { fetchHome } from "@/lib/home";
 
 const CATEGORIES = [
@@ -29,6 +30,7 @@ export default async function Home() {
     <>
       <SiteHeader />
       <main>
+        <SpeciesBanner />
         <section className="relative overflow-hidden bg-ink text-white">
           {/* Ajoutez une photo libre de droits dans public/hero.jpg pour l’afficher ici */}
           <div className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: "url(/hero.jpg)" }} />

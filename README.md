@@ -37,3 +37,6 @@ Supabase n'expose plus automatiquement les nouvelles tables. Après `001`, exéc
 
 ## Mot de passe oublié
 Exécuter `supabase/migrations/003_demandes_mot_de_passe.sql`. Ajouter dans Vercel la variable serveur `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret keys). Les demandes arrivent dans `/admin` > Mots de passe : confirmer sur WhatsApp, puis « Réinitialiser » crée un mot de passe provisoire à envoyer à l'utilisateur.
+
+## Bannière des espèces (accueil)
+Composant `components/SpeciesBanner.tsx`, photos optimisées dans `public/banner/` (WebP). Pour changer une photo : remplacer le fichier du même nom, ou modifier la liste `PANELS`. S'assurer d'avoir les droits d'utilisation de chaque photo.

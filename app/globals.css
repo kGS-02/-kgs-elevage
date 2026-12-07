@@ -13,3 +13,20 @@
     @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 disabled:bg-gray-100;
   }
 }
+
+/* Bannière des espèces (accueil) : animations légères, transform et opacité seulement */
+@keyframes kgs-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes kgs-zoom { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+@keyframes kgs-x5 { 0% { opacity: 0; } 4% { opacity: 1; } 20% { opacity: 1; } 24%, 100% { opacity: 0; } }
+@keyframes kgs-x2 { 0% { opacity: 0; } 6% { opacity: 1; } 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.kgs-rise { animation: kgs-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.kgs-zoom { animation: kgs-zoom 14s ease-in-out infinite alternate; }
+.kgs-x5 { animation: kgs-x5 18s linear infinite backwards; }
+.kgs-x2 { animation: kgs-x2 8s linear infinite backwards; }
+.kgs-noscroll { scrollbar-width: none; }
+.kgs-noscroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .kgs-rise, .kgs-zoom, .kgs-x5, .kgs-x2 { animation: none; }
+  .kgs-x5, .kgs-x2 { opacity: 0; }
+  .kgs-x5:first-child, .kgs-x2:first-child { opacity: 1; }
+}
