@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Search, Bird, Beef, PawPrint, Rabbit, Egg, Wheat, Wrench, Store, ShieldCheck, MessageCircle } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/Shell";
 import HomeSections from "@/components/HomeSections";
-import SpeciesBanner from "@/components/SpeciesBanner";
+import AdBanner from "@/components/AdBanner";
 import CategoryTiles from "@/components/CategoryTiles";
 import { fetchHome } from "@/lib/home";
 
