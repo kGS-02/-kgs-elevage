@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/Shell";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/useAccount";
 import { formatPrice } from "@/lib/format";
+import SellerInquiries from "@/components/SellerInquiries";
 
 type Row = {
   id: string; slug: string; title: string; price: number; status: string;
@@ -121,6 +122,8 @@ export default function VendrePage() {
                 </div>
               ))}
             </div>
+
+            <SellerInquiries />
 
             <h2 className="mt-8 font-display text-lg font-bold">Mes annonces</h2>
             {rows.length === 0 && <p className="mt-3 text-sm text-gray-600">Vous n’avez pas encore d’annonce.</p>}

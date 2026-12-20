@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/Shell";
 import ListingCard from "@/components/ListingCard";
 import ListingActions from "@/components/ListingActions";
+import InquiryForm from "@/components/InquiryForm";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { DETAIL_SELECT, LISTING_SELECT, type Listing } from "@/lib/listings";
 import { formatDate, formatPrice, imageUrl, isPremium, priceSuffix } from "@/lib/format";
@@ -138,6 +139,8 @@ export default async function ListingPage({ params }: { params: { slug: string }
           </Link>
           {l.store.description && <p className="mt-2 line-clamp-3 text-sm text-white/70">{l.store.description}</p>}
         </section>
+
+        <InquiryForm listingId={l.id} sellerId={l.seller_id} title={l.title} sold={l.status === "sold"} />
 
         <div className="mt-6">
           <ListingActions

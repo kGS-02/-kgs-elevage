@@ -8,6 +8,7 @@ import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/useAccount";
 import { LISTING_SELECT, type Listing } from "@/lib/listings";
 import ChangePassword from "@/components/ChangePassword";
+import MyInquiries from "@/components/MyInquiries";
 
 export default function ComptePage() {
   const { loading, profile } = useAccount();
@@ -63,6 +64,8 @@ export default function ComptePage() {
         </form>
 
         <ChangePassword />
+
+        <MyInquiries />
 
         <h2 className="mt-8 font-display text-lg font-bold">Mes favoris</h2>
         {favs === null ? <p className="mt-3 text-sm text-gray-500">Chargement…</p>
